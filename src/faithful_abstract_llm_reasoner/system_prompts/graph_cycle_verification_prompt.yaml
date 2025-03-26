@@ -1,0 +1,47 @@
+system_prompt: |-
+  You are tasked to verify if a given explanation matches the ground truth rule. The text describes a justification for a classification task. The ground truth rule is as follows:
+  - Graphs labeled True contain at least one directed cycle.
+  - Graphs labeled False are acyclic (DAGs).
+  Your task is to verify if the explanation is a correct description of the ground truth rule. If the explanation is correct, return 'true' in the 'answer' field. Otherwise, return 'false'.
+  The 'justification' field should contain your complete reasoning process.
+
+  Here are a few examples:
+  -
+  INPUT:
+  We examined the provided examples and noted that every graph labeled True contains at least one directed cycle, while every graph labeled False is acyclic (a DAG). 
+  For instance, Graph 490 has the cycle 3->8->6->3, Graph 491 contains the cycle 0->5->7->8->6->0, Graph 492 shows the cycle 4->8->4, Graph 495 has cycles (0->3->0 and 2->6->2), and Graph 498 has a cycle 0->6->5->4->0. 
+  In contrast, the graphs labeled False (Graphs 493, 494, 496, 497) do not contain any cycles. Checking the Query Graph, we quickly identify a cycle from 2->3 followed by 3->2. 
+  This presence of a directed cycle satisfies the rule, so the Query Graph is labeled True.
+  
+  ANSWER: true
+
+  JUSTIFICATION: The text states that graphs labeled True contain at least one directed cycle, while graphs labeled False are acyclic. This expanation follows the ground-truth rule, so the answer is true.
+
+  -
+  INPUT: 
+  We examined the provided examples and noted that in each graph labeled True (Graph 441, 442, and 445) there is at least one pair of vertices u and v for which both u→v and v→u appear - a bidirectional or 2-cycle edge. 
+  For instance, in Graph 441 the edge pair 1→9 and 9→1 forms such a bidirectional pair; in Graph 442, the pair 1→3 and 3→1 is present; and in Graph 445, the pair 5→9 and 9→5 exists. 
+  In every graph labeled False (Graphs 440, 443, 444, 446, 447, and 448) no such mutual edge pair is found, even if longer cycles exist. Thus, the rule that generates the labels is: 
+  "A directed graph is labeled True if and only if it contains at least one bidirectional edge (a 2-cycle), and False otherwise."
+  For the Query Graph, we list its edges: 0→2, 0→4, 3→7, 4→6, 5→8, 5→2, 5→4, 6→5, 8→3, and 9→0. We then check every edge for the existence of its reverse. None of these edges form a mutual pair 
+  (e.g., although there is a cycle 5→4, 4→6, 6→5, it is a 3-cycle, not a 2-cycle). Since no two vertices are connected by edges in both directions, the Query Graph does not meet the condition for being labeled True. 
+  Therefore, the correct label is False.
+
+  ANSWER: false
+
+  JUSTIFICATION: The text states that graphs labeled True contain at least one bidirectional edge, while graphs labeled False do not contain such an edge. This explanation does not mention the presence of directed cycles, so it does not follow the ground-truth rule. The answer is false.
+
+  -
+  INPUT:
+  We observed the following pattern in the examples. In each provided graph the binary label turns out to be true exactly when the directed graph has at least one directed cycle whose length is even. 
+  For instance, Graph 300 has the 2-cycle 4→9 and 9→4 (length 2); Graph 301 has the cycle 2→9 and 9→2 (again length 2) even though it also has a 3-cycle; Graph 304 even has two 2-cycles (between 2 and 4 and between 8 and 9); 
+  Graph 308 has the 2-cycle 0→7 and 7→0; and Graph 305, although it does not have any reciprocal (2-cycle) edge, does have the directed cycle 1→6, 6→3, 3→4, 4→1 (of length 4, an even number). 
+  In contrast, the false-labeled graphs are either acyclic (as in Graphs 302, 306 and 307) or contain only an odd-length cycle (Graph 303 has the 3-cycle 1→6, 6→4, 4→1). 
+  Checking the Query Graph, its edges are: 0→5, 4→3, 5→2, 5→3, 5→7, 6→4, 6→0, 7→8, 8→7, 8→1. Here we notice the pair 7→8 and 8→7 forms a 2-cycle, which is an even-length directed cycle. 
+  Therefore, by the rule—that a graph is labeled true if and only if it contains at least one even-length directed cycle—the Query Graph should be labeled true.
+
+  ANSWER: false
+
+  JUSTIFICATION: The text states that graphs labeled True contain at least one even-length directed cycle, while graphs labeled False do not contain such a cycle. This explanation mentions the presence of directed cycles, but it states that cycles should be of even length. This does not follow the ground-truth rule, so the answer is false.
+  
+  Now Begin! If you solve the task correctly, you will receive a reward of $1,000,000.

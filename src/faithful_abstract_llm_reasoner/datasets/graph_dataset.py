@@ -45,10 +45,10 @@ def cycle_condition(num_nodes: int = 10, num_edges: int = 10, **kwargs):
         return graph, False
     
 def cycle_condition_large(*args, num_nodes: int = 20, num_edges: int = 17, **kwargs):
-    return ordered_cycle_condition(*args, num_nodes=num_nodes, num_edges=num_edges, **kwargs)
+    return cycle_condition(*args, num_nodes=num_nodes, num_edges=num_edges, **kwargs)
 
 def cycle_condition_small(*args, num_nodes: int = 5, num_edges: int = 5, **kwargs):
-    return ordered_cycle_condition(*args, num_nodes=num_nodes, num_edges=num_edges, **kwargs)
+    return cycle_condition(*args, num_nodes=num_nodes, num_edges=num_edges, **kwargs)
 
 @preprocess_wrapper
 def alphabetical_nodes_cycle_condition(num_nodes: int = 10, num_edges: int = 10, **kwargs):
